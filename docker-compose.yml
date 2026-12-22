@@ -31,7 +31,7 @@ services:
       R2_PUBLIC_BASE_URL: ${R2_PUBLIC_BASE_URL:-}
       R2_MAX_PRODUCTS: ${R2_MAX_PRODUCTS:-60}
     ports:
-      - "5001:5000"
+      - "127.0.0.1:5001:5000"
     depends_on:
       mongo:
         condition: service_healthy
@@ -42,7 +42,7 @@ services:
       dockerfile: Dockerfile
     restart: unless-stopped
     ports:
-      - "3000:80"
+      - "127.0.0.1:3000:80"
     depends_on:
       - backend
 
